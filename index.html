@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, My Love ❤️ • Dec 21</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blush: #fdf2f5;
+      --blush-deep: #f8dce3;
+      --cream: #fffaf5;
+      --rose-gold: #c87f76;
+      --rose-gold-dark: #a55d54;
+      --gold: #c9a363;
+      --text-main: #5a3c39;
+      --text-soft: #85605b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, #fff9f4 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, #fae3e9 0%, transparent 45%),
+        linear-gradient(180deg, #fff5f7 0%, #fce8ee 50%, #fdf3f6 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-dancing {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .rose-gold-text {
+      background: linear-gradient(135deg, #b5655c 0%, #dc968d 48%, #a6584f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* Ambient floating hearts & rose petals */
+    .ambient-item {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.5;
+      animation: fallDown linear infinite;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(108vh) rotate(360deg) translateX(24px); opacity: 0; }
+    }
+
+    /* Glassy Floral Card */
+    .romantic-card {
+      background: linear-gradient(160deg, rgba(255, 252, 249, 0.94) 0%, rgba(253, 240, 244, 0.92) 100%);
+      border: 1.5px solid rgba(201, 163, 99, 0.55);
+      box-shadow:
+        0 16px 40px rgba(165, 93, 84, 0.14),
+        inset 0 0 0 5px rgba(255, 255, 255, 0.6),
+        inset 0 0 0 6px rgba(200, 127, 118, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Polaroid Photo Card */
+    .polaroid {
+      background: #fffdfb;
+      padding: 8px 8px 22px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(201, 163, 99, 0.45);
+      box-shadow: 0 10px 24px rgba(145, 86, 79, 0.14);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 16px 32px rgba(145, 86, 79, 0.22);
+    }
+    .polaroid img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #fae9ed;
+      display: block;
+    }
+    .polaroid-sm img {
+      height: 150px;
+    }
+
+    /* Buttons */
+    .btn-yes {
+      background: linear-gradient(135deg, #d9827b 0%, #b85b55 100%);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(184, 91, 85, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-yes:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(184, 91, 85, 0.42);
+    }
+    .btn-yes:active {
+      transform: scale(0.95);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.92);
+      color: #8f5f59;
+      border: 1.5px solid rgba(200, 127, 118, 0.55);
+      box-shadow: 0 4px 12px rgba(145, 86, 79, 0.12);
+      transition: left 0.16s ease-out, top 0.16s ease-out, transform 0.15s ease;
+      position: absolute;
+      z-index: 20;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* Glowing Timeline Line & Nodes */
+    .timeline-line {
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #c9a363, #d89087, #c9a363);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(201, 163, 99, 0.45);
+    }
+    .timeline-node {
+      position: absolute;
+      left: 9px;
+      top: 18px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffaf5 25%, #d6857b 70%);
+      border: 3px solid #c9a363;
+      box-shadow: 0 0 0 4px rgba(214, 133, 123, 0.2), 0 0 14px rgba(201, 163, 99, 0.5);
+    }
+
+    /* Wax Seal Envelope Reveal */
+    .wax-seal-btn {
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(184, 91, 85, 0.35); }
+      50% { transform: scale(1.06); box-shadow: 0 12px 32px rgba(184, 91, 85, 0.55); }
+    }
+
+    /* Pop-up Banner for "I Love my Sweet babe" */
+    #love-banner {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+    #love-banner.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Heart tap burst */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      animation: floatBurst 1.1s ease-out forwards;
+    }
+    @keyframes floatBurst {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.5); opacity: 0; }
+    }
+
+    /* Chip Selection */
+    .reason-chip {
+      border: 1.5px solid rgba(200, 127, 118, 0.45);
+      background: rgba(255, 255, 255, 0.78);
+      color: #7d524c;
+      transition: all 0.2s ease;
+    }
+    .reason-chip.selected {
+      background: linear-gradient(135deg, #d9827b, #b85b55);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(184, 91, 85, 0.3);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #fdf2f5; }
+    ::-webkit-scrollbar-thumb { background: #d8a29b; border-radius: 999px; }
+  </style>
+</head>
+<body class="relative pb-20">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Ambient Falling Petals & Hearts -->
+  <div id="ambient-container"></div>
+
+  <!-- Floating Top Navigation Bar -->
+  <header class="fixed top-3 left-0 right-0 z-50 px-3 max-w-2xl mx-auto flex items-center justify-between gap-2 pointer-events-none">
+    <!-- Music Toggle -->
+    <button id="music-btn" class="pointer-events-auto flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/85 backdrop-blur-md border border-[#d8a29b]/60 shadow-sm text-xs font-semibold text-[#8c524a] hover:bg-white transition">
+      <span id="music-emoji">🎵</span>
+      <span id="music-text">Play Music</span>
+    </button>
+
+    <!-- Quick Nav Links -->
+    <nav class="pointer-events-auto flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-[#d8a29b]/60 shadow-sm text-[11px] font-semibold text-[#8c524a]">
+      <a href="#hero" class="px-2 py-1 rounded-full hover:bg-[#fae3e8] transition">Home</a>
+      <a href="#timeline" class="px-2 py-1 rounded-full hover:bg-[#fae3e8] transition">Timeline</a>
+      <a href="#proposal" class="px-2 py-1 rounded-full hover:bg-[#fae3e8] transition">Proposal</a>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-xl mx-auto px-4 pt-20 space-y-10">
+
+    <!-- =========================================================== -->
+    <!-- 1. HERO + LIVE AGE (21/12/2003) + COUNTDOWN TO DEC 21        -->
+    <!-- =========================================================== -->
+    <section id="hero" class="romantic-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+      <p class="uppercase tracking-[0.22em] text-[11px] font-semibold text-[#b38c4e] mb-1">21 December 2003 • Special Day</p>
+      <h1 class="font-script text-5xl sm:text-6xl rose-gold-text leading-tight mb-2">Happy Birthday, My Love ❤️</h1>
+      <p class="font-dancing text-xl text-[#8d5a53] mb-5">Every second with you is a blessing ✨</p>
+
+      <!-- Live Exact Age Counter -->
+      <div class="rounded-2xl bg-white/70 border border-[#c9a363]/50 p-4 mb-5 shadow-inner">
+        <p class="text-[11px] uppercase tracking-[0.16em] font-bold text-[#9c6961] mb-3">
+          You Have Been Making the World Beautiful For
+        </p>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+          <div class="bg-[#fffaf7] border border-[#e2c2b9] rounded-xl py-2 px-1">
+            <div id="age-years" class="text-xl sm:text-2xl font-bold text-[#b85b55]">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-[#8e6761] font-semibold">Years</div>
+          </div>
+          <div class="bg-[#fffaf7] border border-[#e2c2b9] rounded-xl py-2 px-1">
+            <div id="age-months" class="text-xl sm:text-2xl font-bold text-[#b85b55]">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-[#8e6761] font-semibold">Months</div>
+          </div>
+          <div class="bg-[#fffaf7] border border-[#e2c2b9] rounded-xl py-2 px-1">
+            <div id="age-days" class="text-xl sm:text-2xl font-bold text-[#b85b55]">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-[#8e6761] font-semibold">Days</div>
+          </div>
+          <div class="bg-[#fffaf7] border border-[#e2c2b9] rounded-xl py-2 px-1">
+            <div id="age-hours" class="text-xl sm:text-2xl font-bold text-[#b85b55]">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-[#8e6761] font-semibold">Hours</div>
+          </div>
+          <div class="bg-[#fffaf7] border border-[#e2c2b9] rounded-xl py-2 px-1">
+            <div id="age-mins" class="text-xl sm:text-2xl font-bold text-[#b85b55]">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-[#8e6761] font-semibold">Mins</div>
+          </div>
+          <div class="bg-[#fffaf7] border border-[#e2c2b9] rounded-xl py-2 px-1">
+            <div id="age-secs" class="text-xl sm:text-2xl font-bold text-[#b85b55]">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-[#8e6761] font-semibold">Secs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown to December 21 -->
+      <div class="rounded-2xl bg-[#fff7f9]/85 border border-[#d6a39c]/60 p-4 mb-5">
+        <p id="cd-title" class="text-[11px] uppercase tracking-[0.16em] font-bold text-[#9c6961] mb-3">
+          Countdown to December 21
+        </p>
+        <div id="cd-grid" class="grid grid-cols-4 gap-2">
+          <div class="bg-white border border-[#e0b8b1] rounded-xl py-2 shadow-sm">
+            <div id="cd-days" class="text-xl font-bold text-[#b0645b]">00</div>
+            <div class="text-[9px] uppercase text-[#8e6761]">Days</div>
+          </div>
+          <div class="bg-white border border-[#e0b8b1] rounded-xl py-2 shadow-sm">
+            <div id="cd-hours" class="text-xl font-bold text-[#b0645b]">00</div>
+            <div class="text-[9px] uppercase text-[#8e6761]">Hours</div>
+          </div>
+          <div class="bg-white border border-[#e0b8b1] rounded-xl py-2 shadow-sm">
+            <div id="cd-mins" class="text-xl font-bold text-[#b0645b]">00</div>
+            <div class="text-[9px] uppercase text-[#8e6761]">Mins</div>
+          </div>
+          <div class="bg-white border border-[#e0b8b1] rounded-xl py-2 shadow-sm">
+            <div id="cd-secs" class="text-xl font-bold text-[#b0645b]">00</div>
+            <div class="text-[9px] uppercase text-[#8e6761]">Secs</div>
+          </div>
+        </div>
+        <div id="cd-celebrate" class="hidden py-2">
+          <p class="font-script text-4xl text-[#c25f58]">Happy Birthday Today! 🎉</p>
+          <p class="text-xs text-[#7d524c]">May all your dreams come true, my sweet babe!</p>
+        </div>
+        <button id="toggle-celebrate-btn" class="mt-3 text-[11px] underline font-medium text-[#9f6a61] hover:text-[#b85b55] transition">
+          Preview Birthday Celebration Mode ✨
+        </button>
+      </div>
+
+      <a href="#timeline" class="btn-yes inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold">
+        <span>Scroll Our Love Story</span>
+        <span>💕</span>
+      </a>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- 2. OUR LOVE TIMELINE (NOV 2023 -> NOV 2025)                  -->
+    <!-- =========================================================== -->
+    <section id="timeline" class="romantic-card rounded-3xl p-5 sm:p-7 relative">
+      <div class="text-center mb-6">
+        <p class="uppercase tracking-[0.2em] text-[10px] font-bold text-[#b38c4e]">Since November 2023</p>
+        <h2 class="font-script text-5xl rose-gold-text leading-tight">Our Love Timeline</h2>
+        <p class="text-xs text-[#85605b]">Tap "Add/Change Photo" anytime if you want to attach local photos</p>
+      </div>
+
+      <div class="relative pl-10 space-y-8">
+        <div class="timeline-line"></div>
+
+        <!-- Milestone 1: November 2023 -->
+        <div class="relative">
+          <div class="timeline-node"></div>
+          <div class="bg-white/80 border border-[#e3c4bc] rounded-2xl p-4 shadow-sm">
+            <span class="inline-block text-[10px] uppercase tracking-wider font-bold text-[#b38c4e] bg-[#fdf3e7] px-2.5 py-0.5 rounded-full mb-1">Milestone 1</span>
+            <h3 class="font-dancing text-2xl font-bold text-[#b15d56]">November 2023 — The Beginning</h3>
+            <p class="text-xs sm:text-sm text-[#6b4944] mt-1 leading-relaxed">
+              Amader relationship er shuru ❤️ Ei mash thekei amar life ta aro sundor ar rongin hoye utheche.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 2: 1st Meet (Green Shirt Memory) -->
+        <div class="relative">
+          <div class="timeline-node"></div>
+          <div class="bg-white/80 border border-[#e3c4bc] rounded-2xl p-4 shadow-sm">
+            <span class="inline-block text-[10px] uppercase tracking-wider font-bold text-[#b38c4e] bg-[#fdf3e7] px-2.5 py-0.5 rounded-full mb-1">Milestone 2</span>
+            <h3 class="font-dancing text-2xl font-bold text-[#b15d56]">1st Meet (Green Shirt Memory)</h3>
+            <p class="text-xs text-[#7a544e] mb-3">Prothom dekha — amar green shirt ar tomar sei mishti hashi 💚</p>
+
+            <div class="polaroid max-w-[260px] mx-auto -rotate-1">
+              <img id="img-58928" src="58928.jpeg" alt="1st Meet Green Shirt Memory" onerror="this.onerror=null; this.src='https://placehold.co/400x300/f9e1e6/b5655c?text=1st+Meet+(58928.jpeg)'" />
+              <div class="mt-2 flex items-center justify-between px-1">
+                <span class="font-dancing text-base text-[#8d5a53]">1st Meet Together 💕</span>
+                <label class="cursor-pointer text-[10px] font-semibold text-[#b85b55] underline">
+                  Add/Change Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58928')" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestone 3: 2nd Meet (Pink Saree Memory) -->
+        <div class="relative">
+          <div class="timeline-node"></div>
+          <div class="bg-white/80 border border-[#e3c4bc] rounded-2xl p-4 shadow-sm">
+            <span class="inline-block text-[10px] uppercase tracking-wider font-bold text-[#b38c4e] bg-[#fdf3e7] px-2.5 py-0.5 rounded-full mb-1">Milestone 3</span>
+            <h3 class="font-dancing text-2xl font-bold text-[#b15d56]">2nd Meet (Pink Saree Memory)</h3>
+            <p class="text-xs text-[#7a544e] mb-3">Pink saree te tomake pori-er moto lagchilo 🌸</p>
+
+            <div class="grid grid-cols-2 gap-3">
+              <!-- 58929 -->
+              <div class="polaroid polaroid-sm -rotate-1">
+                <img id="img-58929" src="58929.jpeg" alt="2nd Meet Photo 1" onerror="this.onerror=null; this.src='https://placehold.co/300x300/f9e1e6/b5655c?text=58929.jpeg'" />
+                <div class="mt-1.5 flex items-center justify-between">
+                  <span class="font-dancing text-xs text-[#8d5a53]">Memory 1</span>
+                  <label class="cursor-pointer text-[9px] font-semibold text-[#b85b55] underline">
+                    Change
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58929')" />
+                  </label>
+                </div>
+              </div>
+              <!-- 58930 -->
+              <div class="polaroid polaroid-sm rotate-1">
+                <img id="img-58930" src="58930.jpeg" alt="2nd Meet Photo 2" onerror="this.onerror=null; this.src='https://placehold.co/300x300/f9e1e6/b5655c?text=58930.jpeg'" />
+                <div class="mt-1.5 flex items-center justify-between">
+                  <span class="font-dancing text-xs text-[#8d5a53]">Memory 2</span>
+                  <label class="cursor-pointer text-[9px] font-semibold text-[#b85b55] underline">
+                    Change
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58930')" />
+                  </label>
+                </div>
+              </div>
+              <!-- 58931 -->
+              <div class="polaroid polaroid-sm rotate-1">
+                <img id="img-58931" src="58931.jpeg" alt="2nd Meet Photo 3" onerror="this.onerror=null; this.src='https://placehold.co/300x300/f9e1e6/b5655c?text=58931.jpeg'" />
+                <div class="mt-1.5 flex items-center justify-between">
+                  <span class="font-dancing text-xs text-[#8d5a53]">Memory 3</span>
+                  <label class="cursor-pointer text-[9px] font-semibold text-[#b85b55] underline">
+                    Change
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58931')" />
+                  </label>
+                </div>
+              </div>
+              <!-- 58932 -->
+              <div class="polaroid polaroid-sm -rotate-1">
+                <img id="img-58932" src="58932.jpeg" alt="2nd Meet Photo 4" onerror="this.onerror=null; this.src='https://placehold.co/300x300/f9e1e6/b5655c?text=58932.jpeg'" />
+                <div class="mt-1.5 flex items-center justify-between">
+                  <span class="font-dancing text-xs text-[#8d5a53]">Together 💖</span>
+                  <label class="cursor-pointer text-[9px] font-semibold text-[#b85b55] underline">
+                    Change
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58932')" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestone 4: November 2025 Special Memories -->
+        <div class="relative">
+          <div class="timeline-node"></div>
+          <div class="bg-white/80 border border-[#e3c4bc] rounded-2xl p-4 shadow-sm">
+            <span class="inline-block text-[10px] uppercase tracking-wider font-bold text-[#b38c4e] bg-[#fdf3e7] px-2.5 py-0.5 rounded-full mb-1">Milestone 4</span>
+            <h3 class="font-dancing text-2xl font-bold text-[#b15d56]">November 2025 — Special Memories</h3>
+            <p class="text-xs text-[#7a544e] mb-3">Aro ekta sundor bochor eksathe — amar sobcheye priyo muhurto gulo 🌹</p>
+
+            <div class="grid grid-cols-2 gap-3">
+              <!-- 58933 -->
+              <div class="polaroid polaroid-sm -rotate-1">
+                <img id="img-58933" src="58933.jpeg" alt="Nov 2025 Photo 1" onerror="this.onerror=null; this.src='https://placehold.co/300x300/f9e1e6/b5655c?text=58933.jpeg'" />
+                <div class="mt-1.5 flex items-center justify-between">
+                  <span class="font-dancing text-xs text-[#8d5a53]">Nov 2025</span>
+                  <label class="cursor-pointer text-[9px] font-semibold text-[#b85b55] underline">
+                    Change
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58933')" />
+                  </label>
+                </div>
+              </div>
+              <!-- 58934 -->
+              <div class="polaroid polaroid-sm rotate-1">
+                <img id="img-58934" src="58934.jpeg" alt="Nov 2025 Photo 2" onerror="this.onerror=null; this.src='https://placehold.co/300x300/f9e1e6/b5655c?text=58934.jpeg'" />
+                <div class="mt-1.5 flex items-center justify-between">
+                  <span class="font-dancing text-xs text-[#8d5a53]">So Pretty</span>
+                  <label class="cursor-pointer text-[9px] font-semibold text-[#b85b55] underline">
+                    Change
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58934')" />
+                  </label>
+                </div>
+              </div>
+              <!-- 58935 -->
+              <div class="polaroid polaroid-sm rotate-1">
+                <img id="img-58935" src="58935.jpeg" alt="Nov 2025 Photo 3" onerror="this.onerror=null; this.src='https://placehold.co/300x300/f9e1e6/b5655c?text=58935.jpeg'" />
+                <div class="mt-1.5 flex items-center justify-between">
+                  <span class="font-dancing text-xs text-[#8d5a53]">That Smile</span>
+                  <label class="cursor-pointer text-[9px] font-semibold text-[#b85b55] underline">
+                    Change
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58935')" />
+                  </label>
+                </div>
+              </div>
+              <!-- 58936 -->
+              <div class="polaroid polaroid-sm -rotate-1">
+                <img id="img-58936" src="58936.jpeg" alt="Nov 2025 Photo 4" onerror="this.onerror=null; this.src='https://placehold.co/300x300/f9e1e6/b5655c?text=58936.jpeg'" />
+                <div class="mt-1.5 flex items-center justify-between">
+                  <span class="font-dancing text-xs text-[#8d5a53]">My World</span>
+                  <label class="cursor-pointer text-[9px] font-semibold text-[#b85b55] underline">
+                    Change
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58936')" />
+                  </label>
+                </div>
+              </div>
+              <!-- 58937 spanning full width -->
+              <div class="polaroid col-span-2 max-w-[320px] mx-auto rotate-0">
+                <img id="img-58937" src="58937.jpeg" alt="Nov 2025 Photo 5" onerror="this.onerror=null; this.src='https://placehold.co/420x280/f9e1e6/b5655c?text=58937.jpeg'" />
+                <div class="mt-2 flex items-center justify-between px-1">
+                  <span class="font-dancing text-base text-[#8d5a53]">Forever My Favorite Person 💑</span>
+                  <label class="cursor-pointer text-[10px] font-semibold text-[#b85b55] underline">
+                    Add/Change Photo
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event, 'img-58937')" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- 3. INTERACTIVE QUESTION #1 (RUNAWAY NO BUTTON)               -->
+    <!-- =========================================================== -->
+    <section id="question-1" class="romantic-card rounded-3xl p-6 sm:p-8 text-center">
+      <p class="uppercase tracking-[0.2em] text-[10px] font-bold text-[#b38c4e] mb-1">A Cute Question</p>
+      <h2 class="font-dancing text-3xl sm:text-4xl font-bold text-[#b15d56] mb-5">
+        Tumi ki sarajibon amar sathe thakbe? 💕
+      </h2>
+
+      <!-- Safe Playground for Runaway NO button -->
+      <div id="q1-arena" class="relative h-36 rounded-2xl bg-white/55 border border-dashed border-[#d9a69f] flex items-center justify-center overflow-hidden">
+        <button id="q1-yes" class="btn-yes px-7 py-2.5 rounded-full text-sm font-semibold z-10 -translate-x-12">
+          Yes, Forever! 💖
+        </button>
+        <button id="q1-no" class="btn-no px-6 py-2.5 rounded-full text-sm font-semibold" style="left: 60%; top: 50%; transform: translate(-50%, -50%);">
+          No 🙈
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- 4. MAIN EMOTIONAL PROPOSAL CARD (WAX-SEALED REVEAL)          -->
+    <!-- =========================================================== -->
+    <section id="proposal" class="romantic-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+      <p class="uppercase tracking-[0.2em] text-[10px] font-bold text-[#b38c4e] mb-1">From The Bottom of My Heart</p>
+      <h2 class="font-script text-5xl rose-gold-text mb-4">For You, My Love</h2>
+
+      <!-- Wax Seal Cover (tap to reveal) -->
+      <div id="seal-cover" class="py-8 flex flex-col items-center justify-center">
+        <button id="open-seal-btn" class="wax-seal-btn w-20 h-20 rounded-full bg-gradient-to-br from-[#c9625a] to-[#983d36] border-2 border-[#f6d5d0] text-white font-script text-4xl flex items-center justify-center mb-3">
+          ❤
+        </button>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#9d6359]">Tap the wax seal to read my proposal</p>
+      </div>
+
+      <!-- Proposal Letter Content (revealed) -->
+      <div id="proposal-content" class="hidden text-left">
+        <div class="bg-[#fffdf9] border border-[#e3c3bb] rounded-2xl p-5 sm:p-6 shadow-inner mb-6">
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[#5c3f3b] whitespace-pre-line">Babe ami jani amar kotha gulo sune tomar kosto hoi ami chaina tomake hurt korte but hurt kore feli , please 🙏 amar upor rag kore theko na tomake chara ami toh onek aka ,tumio amar kotha gulo sune mon kharap korcho ,rage jaccho . Tomar kache ami amar sob kotha mon khule bolte pari akhon tumio rage thakle ba mon kharap korle amar ki hobe goo .ami jani ami tomar moner moto hote pari ni but ami toh try korchi tomar moner moto hobar . Tumi amake ki biye korbe , ar biye korle ki vabe korbe , onek problem toh amra faced korchi but tumi onno karor kache chole gale ami toh thakte parbo na , ar please konodin kharap kichu vebo na goo .problem holeo jodi amra aksathe thaki tahole toh hobe kono na kono din biye just atuku biswas koro .ami chai tumi amar thako .
+
+So, Tumi ki amar life e permanent asbe ,amake biye kore ?</p>
+        </div>
+
+        <p id="yes-counter-text" class="text-center text-xs font-semibold text-[#b85b55] mb-3 min-h-[18px]"></p>
+
+        <!-- Proposal Arena for YES & Runaway NO -->
+        <div id="q2-arena" class="relative h-40 rounded-2xl bg-[#fff6f8]/80 border border-dashed border-[#d9a69f] flex items-center justify-center overflow-hidden">
+          <button id="q2-yes" class="btn-yes px-6 sm:px-7 py-3 rounded-full text-sm font-bold z-10 -translate-x-10 sm:-translate-x-14">
+            YES, I Will! 💍
+          </button>
+          <button id="q2-no" class="btn-no px-6 py-2.5 rounded-full text-sm font-semibold" style="left: 68%; top: 50%; transform: translate(-50%, -50%);">
+            NO 😢
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- 5. FINAL FEEDBACK & "TOMAR MONER KOTHA" KEEPSAKE             -->
+    <!-- =========================================================== -->
+    <section id="feedback" class="hidden romantic-card rounded-3xl p-6 sm:p-8 text-center">
+      <p class="uppercase tracking-[0.2em] text-[10px] font-bold text-[#b38c4e] mb-1">Forever Keepsake</p>
+      <h2 class="font-script text-5xl rose-gold-text mb-2">Tomar Moner Kotha 💌</h2>
+      <p class="text-xs text-[#85605b] mb-5">Ekbar mon khule likhe dao, ami sarajibon save kore rakhbo</p>
+
+      <form id="feedback-form" class="text-left space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-[#7d524c] mb-2">Kano YES bolle? (Reason)</label>
+          <div class="flex flex-wrap gap-2 mb-2.5">
+            <button type="button" class="reason-chip text-xs px-3 py-1.5 rounded-full" data-reason="Ami tomake onek bhalobashi ❤️">Ami tomake onek bhalobashi ❤️</button>
+            <button type="button" class="reason-chip text-xs px-3 py-1.5 rounded-full" data-reason="Sarajibon eksathe thakte chai 💍">Sarajibon eksathe thakte chai 💍</button>
+            <button type="button" class="reason-chip text-xs px-3 py-1.5 rounded-full" data-reason="Tumi amar sobcheye priyo 💕">Tumi amar sobcheye priyo 💕</button>
+            <button type="button" class="reason-chip text-xs px-3 py-1.5 rounded-full" data-reason="Amar rag kore thakte bhalo lage na 🥺">Rag korte bhalo lage na 🥺</button>
+          </div>
+          <input id="reason-input" type="text" placeholder="Or write your own reason..." class="w-full px-4 py-2.5 rounded-xl border border-[#dfb8b2] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#c87f76]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#7d524c] mb-1.5">Tomar moner kotha ekhane likho... 💌</label>
+          <textarea id="feelings-input" rows="4" placeholder="Ja kichu mon e ache sob likhe dao..." class="w-full px-4 py-2.5 rounded-xl border border-[#dfb8b2] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#c87f76]"></textarea>
+        </div>
+
+        <button type="submit" class="btn-yes w-full py-3 rounded-full text-sm font-bold">
+          Save Forever Promise Certificate 💖
+        </button>
+      </form>
+
+      <!-- Love Certificate Output -->
+      <div id="certificate" class="hidden mt-6 p-5 rounded-2xl bg-[#fffdf9] border-2 border-dashed border-[#c9a363] shadow-md text-center">
+        <p class="text-[10px] uppercase tracking-[0.22em] font-bold text-[#c9a363] mb-1">Official Love Certificate</p>
+        <h3 class="font-script text-4xl rose-gold-text mb-2">Forever Together ❤️</h3>
+        <p class="text-xs text-[#7d524c] mb-2"><strong>Date:</strong> <span id="cert-date"></span></p>
+        <p class="text-xs text-[#5c3f3b] mb-2"><strong>Reason:</strong> <span id="cert-reason"></span></p>
+        <p class="text-sm italic text-[#6b4944] bg-[#fdf2f5] rounded-xl p-3 mb-4" id="cert-feelings"></p>
+        <p class="text-xs font-semibold text-[#b85b55] mb-4">You tapped YES <span id="cert-yes-count">1</span> times! 💕</p>
+
+        <button id="whatsapp-btn" type="button" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#25D366] text-white text-sm font-bold shadow-md hover:brightness-105 transition">
+          <span>Copy & Send on WhatsApp 💬</span>
+        </button>
+        <p id="wa-feedback" class="hidden text-xs font-semibold text-[#4c8f5e] mt-2">Copied to clipboard! Opening WhatsApp...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pop-up Floating Banner: "I Love my Sweet babe ❤️" -->
+  <div id="love-banner" class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-75 opacity-0 pointer-events-none z-[95] bg-gradient-to-br from-[#fff9f6] to-[#fce1e7] border-2 border-[#c9a363] rounded-3xl px-7 py-5 shadow-2xl text-center max-w-xs w-[85vw]">
+    <div class="text-3xl mb-1">💖💍💖</div>
+    <p class="font-script text-4xl rose-gold-text leading-tight">I Love my Sweet babe ❤️</p>
+    <p id="banner-sub" class="text-xs font-semibold text-[#8c544b] mt-1"></p>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. AMBIENT FALLING PETALS & HEARTS
+    // =========================================================================
+    function initAmbient() {
+      const container = document.getElementById('ambient-container');
+      const items = ['❤', '🌸', '✨', '💕', '❀'];
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement('div');
+        el.className = 'ambient-item';
+        el.textContent = items[i % items.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (12 + Math.random() * 14) + 'px';
+        el.style.color = i % 2 === 0 ? '#d8827b' : '#c9a363';
+        el.style.animationDuration = (10 + Math.random() * 12) + 's';
+        el.style.animationDelay = (-Math.random() * 14) + 's';
+        container.appendChild(el);
+      }
+    }
+
+    // =========================================================================
+    // 2. LIVE EXACT AGE COUNTER (SINCE 21/12/2003) & COUNTDOWN TO DEC 21
+    // =========================================================================
+    let previewCelebrate = false;
+
+    function updateTimers() {
+      const now = new Date();
+      const birth = new Date(2003, 11, 21, 0, 0, 0);
+
+      // Exact Age Calculation
+      let years = now.getFullYear() - birth.getFullYear();
+      let months = now.getMonth() - birth.getMonth();
+      let days = now.getDate() - birth.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      document.getElementById('age-years').textContent = String(Math.max(0, years)).padStart(2, '0');
+      document.getElementById('age-months').textContent = String(Math.max(0, months)).padStart(2, '0');
+      document.getElementById('age-days').textContent = String(Math.max(0, days)).padStart(2, '0');
+      document.getElementById('age-hours').textContent = String(now.getHours()).padStart(2, '0');
+      document.getElementById('age-mins').textContent = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('age-secs').textContent = String(now.getSeconds()).padStart(2, '0');
+
+      // Countdown to December 21
+      const isDec21 = (now.getMonth() === 11 && now.getDate() === 21);
+      const grid = document.getElementById('cd-grid');
+      const celeb = document.getElementById('cd-celebrate');
+      const title = document.getElementById('cd-title');
+
+      if (isDec21 || previewCelebrate) {
+        grid.classList.add('hidden');
+        celeb.classList.remove('hidden');
+        title.textContent = '🎉 It Is Your Special Day! 🎉';
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      celeb.classList.add('hidden');
+      title.textContent = 'Countdown to December 21';
+
+      let target = new Date(now.getFullYear(), 11, 21, 0, 0, 0);
+      if (now > target) {
+        target = new Date(now.getFullYear() + 1, 11, 21, 0, 0, 0);
+      }
+
+      const diff = Math.max(0, target - now);
+      const cdDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const cdHours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const cdMins = Math.floor((diff / (1000 * 60)) % 60);
+      const cdSecs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(cdDays).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(cdHours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(cdMins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(cdSecs).padStart(2, '0');
+    }
+
+    document.getElementById('toggle-celebrate-btn').addEventListener('click', function () {
+      previewCelebrate = !previewCelebrate;
+      this.textContent = previewCelebrate ? 'Back to Live Countdown' : 'Preview Birthday Celebration Mode ✨';
+      updateTimers();
+      if (previewCelebrate) fireConfetti(100);
+    });
+
+    // =========================================================================
+    // 3. LOCAL PHOTO PICKER (FileReader)
+    // =========================================================================
+    function previewLocalPhoto(event, imgId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById(imgId).src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // 4. RUNAWAY "NO" BUTTON LOGIC (WORKS ON MOUSE + TOUCH + CLICK)
+    // =========================================================================
+    function makeRunaway(btnId, arenaId) {
+      const btn = document.getElementById(btnId);
+      const arena = document.getElementById(arenaId);
+
+      function flee(e) {
+        if (e) e.preventDefault();
+        const arenaRect = arena.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        const maxX = Math.max(10, arenaRect.width - btnRect.width - 12);
+        const maxY = Math.max(10, arenaRect.height - btnRect.height - 12);
+
+        const nextX = 6 + Math.random() * maxX;
+        const nextY = 6 + Math.random() * maxY;
+
+        btn.style.left = nextX + 'px';
+        btn.style.top = nextY + 'px';
+        btn.style.transform = 'none';
+      }
+
+      btn.addEventListener('mouseenter', flee);
+      btn.addEventListener('touchstart', flee, { passive: false });
+      btn.addEventListener('click', flee);
+    }
+
+    makeRunaway('q1-no', 'q1-arena');
+    makeRunaway('q2-no', 'q2-arena');
+
+    // Question 1 YES -> Burst & Smooth Scroll to Proposal
+    document.getElementById('q1-yes').addEventListener('click', (e) => {
+      heartBurst(e.clientX, e.clientY, 16);
+      fireConfetti(70);
+      setTimeout(() => {
+        document.getElementById('proposal').scrollIntoView({ behavior: 'smooth' });
+      }, 350);
+    });
+
+    // =========================================================================
+    // 5. WAX SEAL REVEAL & REPEATABLE "YES" PROPOSAL EFFECT
+    // =========================================================================
+    document.getElementById('open-seal-btn').addEventListener('click', () => {
+      document.getElementById('seal-cover').classList.add('hidden');
+      document.getElementById('proposal-content').classList.remove('hidden');
+      fireConfetti(80);
+    });
+
+    let yesCount = 0;
+    let bannerTimer = null;
+
+    document.getElementById('q2-yes').addEventListener('click', (e) => {
+      yesCount += 1;
+      fireConfetti(110);
+      heartBurst(e.clientX, e.clientY, 20);
+
+      // Update counter text
+      document.getElementById('yes-counter-text').textContent = `You said YES ${yesCount} ${yesCount === 1 ? 'time' : 'times'}! ❤️`;
+      document.getElementById('cert-yes-count').textContent = yesCount;
+
+      // Show "I Love my Sweet babe ❤️" pop-up banner
+      const banner = document.getElementById('love-banner');
+      document.getElementById('banner-sub').textContent = `You said YES ${yesCount} ${yesCount === 1 ? 'time' : 'times'}!`;
+      banner.classList.add('show');
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => {
+        banner.classList.remove('show');
+      }, 1700);
+
+      // Reveal Feedback section
+      const fb = document.getElementById('feedback');
+      if (fb.classList.contains('hidden')) {
+        fb.classList.remove('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 6. FEEDBACK FORM, LOCALSTORAGE & WHATSAPP SHARE
+    // =========================================================================
+    document.querySelectorAll('.reason-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.reason-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        document.getElementById('reason-input').value = chip.getAttribute('data-reason');
+      });
+    });
+
+    function showCertificate(data) {
+      document.getElementById('cert-date').textContent = data.date;
+      document.getElementById('cert-reason').textContent = data.reason || 'Because I love you forever ❤️';
+      document.getElementById('cert-feelings').textContent = data.feelings ? `"${data.feelings}"` : '"Always yours, forever and ever 💕"';
+      document.getElementById('cert-yes-count').textContent = yesCount || data.yesCount || 1;
+      document.getElementById('certificate').classList.remove('hidden');
+    }
+
+    document.getElementById('feedback-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const reason = document.getElementById('reason-input').value.trim();
+      const feelings = document.getElementById('feelings-input').value.trim();
+      const data = {
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
+        reason,
+        feelings,
+        yesCount: yesCount || 1
+      };
+      try {
+        localStorage.setItem('bday_proposal_reply', JSON.stringify(data));
+      } catch (err) {}
+      showCertificate(data);
+      fireConfetti(120);
+      document.getElementById('certificate').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Load saved reply if exists
+    try {
+      const saved = localStorage.getItem('bday_proposal_reply');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        document.getElementById('reason-input').value = parsed.reason || '';
+        document.getElementById('feelings-input').value = parsed.feelings || '';
+      }
+    } catch (err) {}
+
+    document.getElementById('whatsapp-btn').addEventListener('click', () => {
+      const reason = document.getElementById('reason-input').value.trim() || 'Because I love you forever ❤️';
+      const feelings = document.getElementById('feelings-input').value.trim() || 'Always yours, forever and ever!';
+      const msg = `Happy Birthday Proposal Reply 💍❤️\n\nYES, I will stay with you forever!\n\nKano YES bollam: ${reason}\nAmar moner kotha: ${feelings}\n(YES tapped ${yesCount || 1} times!)`;
+
+      // Copy to clipboard using execCommand for iframe safety
+      const ta = document.createElement('textarea');
+      ta.value = msg;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const fb = document.getElementById('wa-feedback');
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 3000);
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    // =========================================================================
+    // 7. CONFETTI & HEART BURST EFFECTS
+    // =========================================================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function fireConfetti(count = 80) {
+      const colors = ['#f2b6c1', '#c87f76', '#d6b26f', '#ffe9ec', '#e57a85'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -Math.random() * 9 - 3,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          alpha: 1
+        });
+      }
+      if (!animId) loopConfetti();
+    }
+
+    function loopConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.24;
+        p.rot += p.vRot;
+        p.alpha -= 0.008;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      });
+      particles = particles.filter(p => p.alpha > 0 && p.y < canvas.height + 20);
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(loopConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        animId = null;
+      }
+    }
+
+    function heartBurst(x, y, count = 14) {
+      const originX = x || window.innerWidth / 2;
+      const originY = y || window.innerHeight / 2;
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        h.textContent = i % 2 === 0 ? '❤️' : '💖';
+        h.style.left = originX + 'px';
+        h.style.top = originY + 'px';
+        h.style.fontSize = (14 + Math.random() * 14) + 'px';
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 50 + Math.random() * 90;
+        h.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        h.style.setProperty('--dy', Math.sin(angle) * dist - 40 + 'px');
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1150);
+      }
+    }
+
+    // =========================================================================
+    // 8. WEB AUDIO MUSIC-BOX MELODY
+    // =========================================================================
+    let audioCtx = null;
+    let musicOn = false;
+    let musicTimer = null;
+    const melody = [
+      [261.63, 300], [261.63, 180], [293.66, 480], [261.63, 480], [349.23, 480], [329.63, 850],
+      [261.63, 300], [261.63, 180], [293.66, 480], [261.63, 480], [392.00, 480], [349.23, 850],
+      [261.63, 300], [261.63, 180], [523.25, 480], [440.00, 480], [349.23, 480], [329.63, 480], [293.66, 750],
+      [466.16, 300], [466.16, 180], [440.00, 480], [349.23, 480], [392.00, 480], [349.23, 950]
+    ];
+
+    function playNote(freq, dur) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.11, audioCtx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur / 1000) * 1.15);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + (dur / 1000) * 1.2);
+    }
+
+    function runMelody() {
+      let i = 0;
+      const step = () => {
+        if (!musicOn) return;
+        const [f, d] = melody[i];
+        playNote(f, d);
+        i = (i + 1) % melody.length;
+        musicTimer = setTimeout(step, d);
+      };
+      step();
+    }
+
+    document.getElementById('music-btn').addEventListener('click', () => {
+      musicOn = !musicOn;
+      document.getElementById('music-text').textContent = musicOn ? 'Pause Music' : 'Play Music';
+      document.getElementById('music-emoji').textContent = musicOn ? '⏸️' : '🎵';
+      if (musicOn) {
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        runMelody();
+      } else {
+        clearTimeout(musicTimer);
+      }
+    });
+
+    // Init
+    initAmbient();
+    updateTimers();
+    setInterval(updateTimers, 1000);
+  </script>
+</body>
+</html>
